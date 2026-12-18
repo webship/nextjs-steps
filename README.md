@@ -2,6 +2,10 @@
 
 # nextjs-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/nextjs-steps) · [GitHub](https://github.com/webship/nextjs-steps) · [Issues](https://github.com/webship/nextjs-steps/issues) · [Releases](https://github.com/webship/nextjs-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/nextjs-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing apps built with Next.js, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -195,8 +199,12 @@ Not tested: the framework's own tests (it has its own); the app's own business l
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/nextjs-steps
+npm install --save-dev webship-js @webship-js/nextjs-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-nextjs`](https://webship.co/docs/webship-workspace/1.0.x/plugins/nextjs) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-nextjs#install).
 
 ## Quick start
 
@@ -347,6 +355,17 @@ Load two such packs in two profiles of one project, one per site.
   show the error "Please choose somebody.", but it shows "Please select a
   customer.".` with a hint on where to look; a request the browser cut (the
   network of the machine changed) says so instead of blaming the scenario.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Next.js (the build makes them with its own tools).
+
+| User | Role in Next.js | What they can do |
+| --- | --- | --- |
+| `administrator` | (no roles) | Signs in, everything |
+| `editor` | (no roles) | Second account |
+
+Roles as Next.js documents them: https://nextjs.org/learn/dashboard-app/adding-authentication
 
 ## Accounts
 
